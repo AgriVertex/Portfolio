@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pankaj Kumar | Frontend Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Pankaj Kumar, a frontend developer building clean, responsive websites with HTML, CSS, JavaScript and React.">
+    <meta name="theme-color" content="#0a0a0e">
+    <meta property="og:title" content="Pankaj Kumar | Frontend Developer">
+    <meta property="og:description" content="Selected projects, skills and contact details.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2317181b%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2726%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23e9cc32%27%3EPK%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0e;
+            --fg: #f2f2f5;
+            --mute: #8d8c98;
+            --line: rgba(255, 255, 255, .09);
+            --a: #7c5cff;
+            --b: #22d3ee;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: Inter, system-ui, sans-serif;
+            overflow-x: hidden
+        }
+
+        #cur,
+        #ring {
+            display: none !important
+        }
+
+        #bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0;
+            background: linear-gradient(90deg, var(--a), var(--b));
+            z-index: 50
+        }
+
+        #cur,
+        #ring {
+            position: fixed;
+            left: 0;
+            top: 0;
+            pointer-events: none;
+            z-index: 60;
+            border-radius: 50%;
+            display: none
+        }
+
+        @media(pointer:fine) {
+
+            #cur,
+            #ring {
+                display: block
+            }
+        }
+
+        #cur {
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            margin: -4px 0 0 -4px
+        }
+
+        #ring {
+            width: 38px;
+            height: 38px;
+            margin: -19px 0 0 -19px;
+            border: 1px solid rgba(255, 255, 255, .4);
+            transition: width .25s, height .25s, margin .25s, background .25s
+        }
+
+        #ring.big {
+            width: 70px;
+            height: 70px;
+            margin: -35px 0 0 -35px;
+            background: rgba(124, 92, 255, .15)
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 5vw;
+            z-index: 40;
+            mix-blend-mode: difference
+        }
+
+        nav b {
+            font-family: "Space Grotesk", sans-serif;
+            letter-spacing: .05em
+        }
+
+        nav div {
+            display: flex;
+            gap: 26px;
+            font-size: 13px;
+            letter-spacing: .14em;
+            text-transform: uppercase
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 560px;
+            overflow: hidden
+        }
+
+        .glow {
+            position: absolute;
+            left: 50%;
+            bottom: -20%;
+            width: 70vmin;
+            height: 70vmin;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(124, 92, 255, .35), rgba(34, 211, 238, .12) 45%, transparent 70%);
+            filter: blur(30px)
+        }
+
+        canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .nm {
+            position: absolute;
+            top: 44%;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 500;
+            font-size: clamp(34px, 6.2vw, 110px);
+            line-height: 1;
+            letter-spacing: -.03em;
+            pointer-events: none;
+            display: flex;
+            overflow: hidden
+        }
+
+        #c {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none
+        }
+
+        .orb {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: min(80vw, 78vh);
+            height: min(80vw, 78vh);
+            transform: translate(-50%, -50%);
+            pointer-events: none
+        }
+
+        .orb i {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(124, 92, 255, .45);
+            animation: rot 40s linear infinite
+        }
+
+        .orb i+i {
+            inset: -7%;
+            border-color: rgba(34, 211, 238, .28);
+            animation-duration: 60s;
+            animation-direction: reverse
+        }
+
+        .orb span {
+            position: absolute;
+            font-family: "Space Grotesk", monospace;
+            font-size: 20px;
+            color: #9b8cff;
+            opacity: .6;
+            animation: fl 5s ease-in-out infinite
+        }
+
+        @keyframes fl {
+            50% {
+                transform: translateY(-14px)
+            }
+        }
+
+        @keyframes rot {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .nm {
+            top: 38%;
+            font-size: clamp(38px, 6.2vw, 116px);
+            flex-direction: column;
+            line-height: .98;
+            letter-spacing: -.045em;
+            z-index: 3
+        }
+
+        .nm:before {
+            content: "";
+            width: 56px;
+            height: 4px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #7c5cff, #22d3ee);
+            margin-bottom: 26px
+        }
+
+        .nm.r:before {
+            align-self: flex-end
+        }
+
+        .nm.l .l0 span {
+            font-weight: 300
+        }
+
+        .nm.l .l1 span {
+            font-weight: 700
+        }
+
+        .nm.r .l0 {
+            letter-spacing: .01em
+        }
+
+        .nm.r .l0 span {
+            color: transparent;
+            -webkit-text-stroke: 1.6px #f2f2f5;
+            font-weight: 500
+        }
+
+        .nm.r .l1 span {
+            font-weight: 700
+        }
+
+        .ln {
+            display: flex;
+            overflow: hidden;
+            padding-bottom: .08em
+        }
+
+        .nm.l {
+            left: 4vw
+        }
+
+        .nm.r {
+            right: 4vw;
+            align-items: flex-end;
+            text-align: right
+        }
+
+        .nm span {
+            display: inline-block;
+            transform: translateY(110%);
+            animation: up 1s cubic-bezier(.2, .8, .2, 1) forwards
+        }
+
+        @keyframes up {
+            to {
+                transform: none
+            }
+        }
+
+        .scroll {
+            position: absolute;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            letter-spacing: .3em;
+            color: var(--mute);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none
+        }
+
+        .scroll i {
+            width: 1px;
+            height: 38px;
+            background: linear-gradient(var(--fg), transparent);
+            animation: ln 1.8s infinite
+        }
+
+        @keyframes ln {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top
+            }
+
+            50% {
+                transform: scaleY(1);
+                transform-origin: top
+            }
+
+            51% {
+                transform-origin: bottom
+            }
+
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom
+            }
+        }
+
+        .gs {
+            position: absolute;
+            bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 16px 16px 34px;
+            border-radius: 60px;
+            color: #fff;
+            text-decoration: none;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            font-weight: 500;
+            letter-spacing: .04em;
+            background: linear-gradient(120deg, #7c5cff, #22d3ee);
+            box-shadow: 0 10px 40px rgba(124, 92, 255, .5);
+            opacity: 0;
+            animation: gsIn 1s 1.6s forwards;
+            transition: box-shadow .3s, gap .3s
+        }
+
+        .gs b {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #0a0a0e;
+            display: grid;
+            place-items: center;
+            font-weight: 400;
+            transition: transform .3s
+        }
+
+        .gs:hover {
+            box-shadow: 0 14px 60px rgba(34, 211, 238, .55);
+            gap: 20px
+        }
+
+        .gs:hover b {
+            transform: translateX(4px) rotate(-45deg)
+        }
+
+        @keyframes gsIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(-50%)
+            }
+        }
+
+        section {
+            padding: 120px 5vw 40px;
+            max-width: 1200px;
+            margin: auto
+        }
+
+        .tag {
+            font-size: 12px;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--b);
+            margin-bottom: 14px
+        }
+
+        h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 500;
+            font-size: clamp(34px, 5vw, 64px);
+            letter-spacing: -.03em;
+            margin-bottom: 46px
+        }
+
+        h2 em {
+            font-style: normal;
+            background: linear-gradient(90deg, var(--a), var(--b));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .mq {
+            overflow: hidden;
+            margin: 0 -5vw;
+            padding: 10px 0;
+            -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)
+        }
+
+        .tr {
+            display: flex;
+            gap: 16px;
+            width: max-content;
+            animation: mv 32s linear infinite
+        }
+
+        .mq.rev .tr {
+            animation-direction: reverse;
+            animation-duration: 38s
+        }
+
+        @keyframes mv {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .pill {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(22px, 3vw, 38px);
+            padding: 14px 32px;
+            border: 1px solid var(--line);
+            border-radius: 60px;
+            white-space: nowrap;
+            background: rgba(255, 255, 255, .03)
+        }
+
+        .cats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            margin-top: 50px
+        }
+
+        .cat {
+            padding: 26px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .025)
+        }
+
+        .cat h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 500;
+            font-size: 18px;
+            margin-bottom: 14px
+        }
+
+        .cat p {
+            color: var(--mute);
+            line-height: 1.9;
+            font-size: 15px
+        }
+
+        .pj {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px
+        }
+
+        .card {
+            position: relative;
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background: #101016;
+            overflow: hidden;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform .3s, border-color .3s
+        }
+
+        .card:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(320px circle at var(--x, 50%) var(--y, 0%), rgba(124, 92, 255, .28), transparent 60%);
+            opacity: 0;
+            transition: .3s
+        }
+
+        .card:hover {
+            border-color: rgba(124, 92, 255, .6);
+            transform: translateY(-6px)
+        }
+
+        .card:hover:before {
+            opacity: 1
+        }
+
+        .card>* {
+            position: relative
+        }
+
+        .n {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 56px;
+            color: rgba(255, 255, 255, .12);
+            line-height: 1
+        }
+
+        .card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 500;
+            font-size: 26px;
+            margin: 20px 0 8px
+        }
+
+        .card p {
+            color: var(--mute);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 18px
+        }
+
+        .t {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .t span {
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .07)
+        }
+
+        footer {
+            margin-top: 120px;
+            border-top: 1px solid var(--line);
+            padding: 70px 5vw;
+            text-align: center
+        }
+
+        footer h2 {
+            margin-bottom: 10px
+        }
+
+        footer p {
+            color: var(--mute);
+            font-size: 13px;
+            letter-spacing: .1em
+        }
+
+        footer .socials {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 22px 0
+        }
+
+        footer .socials a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 42px;
+            padding: 0 17px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .035);
+            color: var(--fg);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: border-color .25s, background .25s, transform .25s
+        }
+
+        footer .socials a:hover {
+            border-color: var(--b);
+            background: rgba(34, 211, 238, .08);
+            transform: translateY(-3px)
+        }
+
+        footer .socials svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: 1s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .rv.on {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(max-width:760px) {
+            nav div {
+                gap: 14px;
+                font-size: 10px
+            }
+
+            .nm {
+                top: auto;
+                bottom: 6%;
+                font-size: 9vw
+            }
+
+            .nm.l {
+                left: 5vw
+            }
+
+            .nm.r {
+                right: 5vw
+            }
+        }
+
+
+
+        /* ---- v3: features, highlight, typing, cursor ---- */
+        .feats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px
+        }
+
+        .feat {
+            padding: 30px 24px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: #101016
+        }
+
+        .feat .ic {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            margin-bottom: 22px;
+            border-radius: 15px;
+            background: linear-gradient(120deg, var(--a), var(--b));
+            transition: transform .4s
+        }
+
+        .feat:hover .ic {
+            transform: rotate(-8deg) scale(1.1)
+        }
+
+        .feat svg {
+            width: 25px;
+            height: 25px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .feat h3 {
+            margin-bottom: 8px;
+            font: 500 20px "Space Grotesk", sans-serif
+        }
+
+        .feat p {
+            color: var(--mute);
+            font-size: 15px;
+            line-height: 1.7
+        }
+
+        .flinks {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 26px;
+            margin: 26px 0 18px
+        }
+
+        .flinks a {
+            position: relative;
+            padding-bottom: 4px;
+            color: var(--mute);
+            font-size: 13px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: color .3s
+        }
+
+        .flinks a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--b);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s
+        }
+
+        .flinks a:hover {
+            color: var(--fg)
+        }
+
+        .flinks a:hover::after {
+            transform: scaleX(1)
+        }
+
+        /* cards: just a small lift on hover */
+        .hl {
+            position: relative
+        }
+
+        .hl.ready {
+            transition: transform .3s, border-color .3s
+        }
+
+        .hl:hover,
+        .hl.ready:hover,
+        .card.rv.on:hover {
+            border-color: rgba(124, 92, 255, .6);
+            transform: translateY(-6px)
+        }
+
+        /* typing caret while text is being typed */
+        .typing::after,
+        .caret {
+            content: "";
+            display: inline-block;
+            width: 2px;
+            height: .95em;
+            margin-left: 4px;
+            vertical-align: -.1em;
+            background: var(--b);
+            animation: blink 1s steps(1) infinite
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        #typed {
+            color: var(--fg)
+        }
+
+        /* custom cursor (mouse devices only) */
+        #cd,
+        #cr {
+            display: none
+        }
+
+        @media (hover:hover) and (pointer:fine) {
+
+            html.cc,
+            html.cc * {
+                cursor: none !important
+            }
+
+            #cd,
+            #cr {
+                display: block;
+                position: fixed;
+                left: 0;
+                top: 0;
+                z-index: 300;
+                pointer-events: none;
+                opacity: 0;
+                will-change: transform
+            }
+
+            #cd {
+                width: 8px;
+                height: 8px;
+                margin: -4px 0 0 -4px;
+                border-radius: 50%;
+                background: var(--b);
+                box-shadow: 0 0 14px var(--b)
+            }
+
+            #cr {
+                display: grid;
+                place-items: center;
+                width: 40px;
+                height: 40px;
+                margin: -20px 0 0 -20px;
+                border: 1.5px solid rgba(255, 255, 255, .5);
+                border-radius: 50%;
+                transition: width .3s, height .3s, margin .3s, background .3s, border-color .3s, border-radius .3s
+            }
+
+            html.cc.live #cd,
+            html.cc.live #cr {
+                opacity: 1
+            }
+
+            #cr span {
+                padding: 0 16px;
+                color: #fff;
+                font: 500 12px Inter, sans-serif;
+                letter-spacing: .04em;
+                white-space: nowrap;
+                opacity: 0;
+                transition: opacity .2s
+            }
+
+            #cr.link {
+                width: 68px;
+                height: 68px;
+                margin: -34px 0 0 -34px;
+                background: rgba(34, 211, 238, .14);
+                border-color: var(--b)
+            }
+
+            #cr.card {
+                width: auto;
+                height: 38px;
+                margin: 16px 0 0 16px;
+                border-radius: 40px;
+                border-color: transparent;
+                background: linear-gradient(120deg, var(--a), var(--b))
+            }
+
+            #cr.card span {
+                opacity: 1
+            }
+
+            #cr.down {
+                transform-origin: center;
+                scale: .8
+            }
+        }
+
+        @media(max-width:1000px) {
+            .feats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:600px) {
+            .feats {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* nav: link lights up on hover so it is clear which one opens */
+        nav div a {
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: background .3s, box-shadow .3s
+        }
+
+        nav div a:hover,
+        nav div a:focus-visible {
+            background: rgba(255, 255, 255, .16);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4)
+        }
+
+        @media(max-width:760px) {
+            nav div {
+                gap: 2px
+            }
+
+            nav div a {
+                padding: 6px 8px
+            }
+        }
+
+        /* ---- polish ---- */
+        .skip {
+            position: fixed;
+            left: 16px;
+            top: -60px;
+            z-index: 200;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #fff;
+            color: #000;
+            font-size: 14px;
+            text-decoration: none;
+            transition: top .25s
+        }
+
+        .skip:focus {
+            top: 16px
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--b);
+            outline-offset: 3px
+        }
+
+        .fmail {
+            color: var(--mute);
+            text-decoration: none;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 2px;
+            transition: color .3s, border-color .3s
+        }
+
+        .fmail:hover {
+            color: var(--fg);
+            border-color: var(--b)
+        }
+
+        /* ---- task 2 additions ---- */
+        .hide-sm {
+            display: inline
+        }
+
+        .tagline {
+            position: absolute;
+            left: 50%;
+            bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            z-index: 5;
+            width: min(520px, 88vw);
+            text-align: center;
+            color: var(--mute);
+            font-size: clamp(14px, 1.5vw, 18px);
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeIn 1s 1.3s forwards
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1
+            }
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 44px;
+            align-items: start
+        }
+
+        .about p {
+            color: var(--mute);
+            line-height: 1.85;
+            font-size: 17px;
+            margin-bottom: 18px
+        }
+
+        .about p b {
+            color: var(--fg);
+            font-weight: 500
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .fact {
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .025);
+            transition: transform .3s, border-color .3s
+        }
+
+        .fact:hover {
+            transform: translateY(-5px);
+            border-color: rgba(124, 92, 255, .6)
+        }
+
+        .fact b {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 500;
+            font-size: 32px;
+            margin-bottom: 6px
+        }
+
+        .fact span {
+            font-size: 13px;
+            color: var(--mute)
+        }
+
+        .lnk {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: var(--b);
+            font-size: 14px;
+            text-decoration: none;
+            transition: transform .25s
+        }
+
+        .lnk:hover {
+            transform: translateX(6px)
+        }
+
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 44px;
+            align-items: start
+        }
+
+        .cinfo p {
+            color: var(--mute);
+            line-height: 1.85;
+            font-size: 17px;
+            margin-bottom: 26px
+        }
+
+        .mail {
+            display: inline-block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(18px, 2.4vw, 28px);
+            color: var(--fg);
+            text-decoration: none;
+            border-bottom: 1px solid var(--b);
+            padding-bottom: 4px;
+            word-break: break-all;
+            transition: color .3s
+        }
+
+        .mail:hover {
+            color: var(--b)
+        }
+
+        .clinks {
+            display: flex;
+            gap: 22px;
+            margin-top: 30px
+        }
+
+        .clinks a {
+            color: var(--mute);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: .08em;
+            transition: color .3s, transform .3s
+        }
+
+        .clinks a:hover {
+            color: var(--fg);
+            transform: translateY(-3px)
+        }
+
+        .cform {
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: #101016
+        }
+
+        .cform label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--mute);
+            margin-bottom: 18px
+        }
+
+        .cform input,
+        .cform textarea {
+            width: 100%;
+            margin-top: 8px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .03);
+            color: var(--fg);
+            font: 400 15px Inter, sans-serif;
+            letter-spacing: 0;
+            text-transform: none;
+            resize: vertical;
+            transition: border-color .3s, background .3s
+        }
+
+        .cform input:focus,
+        .cform textarea:focus {
+            outline: none;
+            border-color: var(--a);
+            background: rgba(124, 92, 255, .06)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 32px;
+            border: 0;
+            border-radius: 50px;
+            cursor: pointer;
+            color: #fff;
+            font: 500 15px "Space Grotesk", sans-serif;
+            letter-spacing: .04em;
+            background: linear-gradient(120deg, var(--a), var(--b));
+            box-shadow: 0 8px 30px rgba(124, 92, 255, .35);
+            transition: transform .3s, box-shadow .3s
+        }
+
+        .btn span {
+            transition: transform .3s
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 14px 44px rgba(34, 211, 238, .4)
+        }
+
+        .btn:hover span {
+            transform: translateX(4px)
+        }
+
+        .btn:active {
+            transform: scale(.98)
+        }
+
+        #fmsg {
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--b)
+        }
+
+        @media(max-width:900px) {
+
+            .about,
+            .contact {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:760px) {
+            section {
+                padding-top: 90px
+            }
+
+            .hide-sm {
+                display: none
+            }
+
+            .nm.l {
+                top: 15%;
+                bottom: auto;
+                font-size: 12vw
+            }
+
+            .nm.r {
+                top: 38%;
+                bottom: auto;
+                font-size: 12vw
+            }
+
+            .gs {
+                font-size: 15px;
+                padding: 12px 12px 12px 26px
+            }
+
+            .cform {
+                padding: 22px
+            }
+
+            footer .socials {
+                flex-wrap: wrap
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important
+            }
+
+            .rv,
+            .tagline,
+            .gs {
+                opacity: 1;
+                transform: none
+            }
+
+            .tagline,
+            .gs {
+                transform: translateX(-50%)
+            }
+
+            .nm span {
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="cd"></div>
+    <div id="cr"><span></span></div>
+    <a class="skip" href="#about">Skip to content</a>
+    <div id="bar"></div>
+    <nav><b>PK</b>
+        <div><a href="index.html" class="hide-sm">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+    </nav>
+    <div class="hero">
+        <div class="nm l" id="n1"></div>
+        <div class="nm r" id="n2"></div>
+        <p class="tagline">I build <span id="typed"></span><span class="caret"></span></p>
+        <a class="gs" href="#projects">View My Work <b>&rarr;</b></a>
+    </div>
+
+    <section id="about">
+        <h2 class="rv">About <em>me</em></h2>
+        <div class="about">
+            <div class="rv">
+                <p>I'm <b>Pankaj Kumar</b>, a frontend developer focused on building clean, accessible and responsive
+                    interfaces. My core stack is <b>HTML, CSS, JavaScript and React</b>, and I pay close attention to
+                    typography, spacing and subtle motion.</p>
+                <p>Alongside the web, I work with Python, MySQL and Arduino. I learn by building, and my projects so far
+                    include games, a career guidance tool and a developer progress tracker.</p>
+                <p>I'm currently open to internships and collaborations, so feel free to get in touch.</p>
+            </div>
+            <div class="facts rv">
+                <div class="fact"><b>4</b><span>Projects built</span></div>
+                <div class="fact"><b>12</b><span>Tools &amp; skills</span></div>
+                <div class="fact"><b>Open</b><span>To internships</span></div>
+                <div class="fact"><b>Python</b><span>Also in my toolkit</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="rv">What I <em>offer</em></h2>
+        <div class="feats rv">
+            <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg></div>
+                <h3>Clean Code</h3>
+                <p>Semantic HTML5 and well organised CSS3 that is easy to read, maintain and extend.</p>
+            </article>
+            <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2" /><rect x="14" y="9" width="8" height="12" rx="2" /><path d="M6 19h6" /></svg></div>
+                <h3>Responsive Design</h3>
+                <p>Layouts that adapt from large desktops to small phones using grid, flexbox and media queries.</p>
+            </article>
+            <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" /></svg></div>
+                <h3>Smooth Animations</h3>
+                <p>Hover effects, transitions and scroll reveals that add polish without hurting speed.</p>
+            </article>
+            <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z" /></svg></div>
+                <h3>Problem Solving</h3>
+                <p>Breaking tough problems into simple steps and shipping solutions that work.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="rv">My <em>skills</em></h2>
+        <div class="mq rv">
+            <div class="tr" id="m1"></div>
+        </div>
+        <div class="mq rev rv">
+            <div class="tr" id="m2"></div>
+        </div>
+        <div class="cats rv">
+            <div class="cat">
+                <h3>Frontend</h3>
+                <p>HTML5 · CSS3 · JavaScript · React · Bootstrap</p>
+            </div>
+            <div class="cat">
+                <h3>Programming &amp; Data</h3>
+                <p>Python · C · MySQL · Miniconda</p>
+            </div>
+            <div class="cat">
+                <h3>Hardware</h3>
+                <p>Arduino</p>
+            </div>
+            <div class="cat">
+                <h3>Design</h3>
+                <p>Figma · Canva</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="rv">My <em>projects</em></h2>
+        <div class="pj" id="pj"></div>
+    </section>
+
+    <section id="contact">
+        <h2 class="rv">Get in <em>touch</em></h2>
+        <div class="contact">
+            <div class="cinfo rv">
+                <p>Interested in working together or have a question? Send a message using the form or write to me
+                    directly. I'll get back to you as soon as I can.</p>
+                <a class="mail" id="mail" href="#">email</a>
+                <div class="clinks">
+                    <a href="https://github.com/AgriVertex" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+                    <a href="https://www.linkedin.com/in/pankaj-kumar-799235400" target="_blank"
+                        rel="noopener noreferrer">LinkedIn &rarr;</a>
+                </div>
+            </div>
+            <form class="cform rv" id="cf">
+                <label>Your name<input type="text" name="name" placeholder="John Doe" required></label>
+                <label>Your email<input type="email" name="email" placeholder="john@example.com" required></label>
+                <label>Message<textarea name="message" rows="5" placeholder="Tell me about your idea..."
+                        required></textarea></label>
+                <button class="btn" type="submit">Send Message <span>&rarr;</span></button>
+                <p id="fmsg" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="rv">
+        <h2>Pankaj <em>Kumar</em></h2>
+        <div class="socials"><a href="https://github.com/AgriVertex" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 .7a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.51-1.31-1.26-1.66-1.26-1.66-1.03-.71.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.52-2.51-.29-5.15-1.26-5.15-5.58 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.12 1.16a10.8 10.8 0 0 1 5.68 0c2.16-1.46 3.11-1.16 3.11-1.16.62 1.56.23 2.71.12 3A4.35 4.35 0 0 1 19 12.4c0 4.33-2.64 5.29-5.16 5.57.41.35.77 1.04.77 2.09v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .7Z" />
+                </svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/pankaj-kumar-799235400" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M5.2 3.6A2.6 2.6 0 1 0 5.2 8.8a2.6 2.6 0 0 0 0-5.2ZM3 10.2h4.4V21H3V10.2Zm7.1 0h4.2v1.47h.06c.59-1.11 2.02-2.28 4.16-2.28 4.45 0 5.27 2.93 5.27 6.74V21h-4.4v-4.3c0-1.03-.02-2.35-1.43-2.35-1.43 0-1.65 1.12-1.65 2.27V21h-4.4V10.2h-1.81Z" />
+                </svg><span>LinkedIn</span></a></div>
+        <div class="flinks"><a href="index.html">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+        <p><a class="fmail" href="mailto:pankajarya9728@gmail.com">pankajarya9728@gmail.com</a></p>
+        <p>© 2026 Pankaj Kumar. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        function split(el, L, d) { el.innerHTML = L.map((t, k) => `<div class="ln l${k}">` + [...t].map((c, i) => `<span style="animation-delay:${d + k * .25 + i * .05}s">${c}</span>`).join("") + `</div>`).join("") }
+        split($("n1"), ["Pankaj", "Kumar"], .4); split($("n2"), ["Frontend", "Developer"], .9);
+        const sk = "HTML5,CSS3,JavaScript,React,Bootstrap,Python,C,MySQL,Miniconda,Arduino,Canva,Figma".split(",");
+        const row = a => [...a, ...a].map(s => `<span class="pill">${s}</span>`).join("");
+        $("m1").innerHTML = row(sk.slice(0, 6)); $("m2").innerHTML = row(sk.slice(6).concat(["Python", "React"]));
+        const GH = "https://github.com/AgriVertex/";
+        const pr = [["Python Games", "Arcade-style games coded in Python.", ["Python", "Games"], "Python-Games"], ["CareerMatch-By-PK", "Helps students find a suitable career path.", ["Python", "MySQL"], "CareerMatch-By-PK"], ["DevTrack", "A dashboard to track developer work and progress.", ["React", "JavaScript"], "DevTrack"], ["Qvanta", "A modern web project built around the Qvanta idea.", ["React", "Figma"], "Qvanta"]];
+        $("pj").innerHTML = pr.map((p, i) => `<div class="card rv"><div><div class="n">0${i + 1}</div><h3>${p[0]}</h3><p>${p[1]}</p><a class="lnk" href="${GH + p[3]}" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a></div><div class="t">${p[2].map(t => `<span>${t}</span>`).join("")}</div></div>`).join("");
+        const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); setTimeout(() => x.target.querySelectorAll(".hl").forEach(k => k.classList.add("ready")), 1100); x.target.classList.contains("hl") && setTimeout(() => x.target.classList.add("ready"), 1100) } }), { threshold: .12 });
+        document.querySelectorAll(".rv").forEach(e => io.observe(e));
+        /* scroll progress bar */
+        addEventListener("scroll", () => {
+            const m = document.documentElement.scrollHeight - innerHeight;
+            $("bar").style.width = (scrollY / m * 100) + "%";
+        });
+
+        /* contact: change this to your real email */
+        const MAIL = "pankajarya9728@gmail.com";
+        $("mail").href = "mailto:" + MAIL;
+        $("mail").textContent = MAIL;
+
+        /* no backend on GitHub Pages, so the form opens the user's mail app */
+        $("cf").addEventListener("submit", e => {
+            e.preventDefault();
+            const d = new FormData(e.target);
+            const body = d.get("message") + "\n\n- " + d.get("name") + " (" + d.get("email") + ")";
+            location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Portfolio message from " + d.get("name")) + "&body=" + encodeURIComponent(body);
+            $("fmsg").textContent = "Opening your mail app... thanks for reaching out!";
+            e.target.reset();
+        });
+
+        /* ================= v3 behaviour ================= */
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* 1. hero tagline: one sentence, ending keeps typing and changing */
+        const words = ["clean, responsive websites.", "smooth user interfaces.", "fast, accessible web apps."];
+        let wi = 0, ci = 0, del = false;
+        (function type() {
+            const t = words[wi];
+            if (reduce) { $("typed").textContent = t; return }
+            $("typed").textContent = t.slice(0, del ? --ci : ++ci);
+            let d = del ? 35 : 75;
+            if (!del && ci === t.length) { d = 1700; del = true }
+            else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; d = 350 }
+            setTimeout(type, d);
+        })();
+
+        /* 2. every card: highlight class + label shown in the cursor */
+        const cards = [[".card", "h3"], [".cat", "h3"], [".feat", "h3"], [".fact", "span"]];
+        cards.forEach(([sel, t]) => document.querySelectorAll(sel).forEach(c => { c.classList.add("hl") }));
+        document.querySelectorAll(".fact.hl").forEach(f => f.classList.add("ready"));
+        document.querySelectorAll(".cat.hl, .feat.hl").forEach(f => setTimeout(() => f.classList.add("ready"), 1500));
+
+        /* 3. all text types itself when it scrolls into view */
+        if (!reduce) {
+            const tw = [...document.querySelectorAll(".tag, section h2, .about p, .cinfo p, .feat h3, .feat p, .cat h3, .cat p, .card h3, .card p, .fact b, .fact span, footer .fmail")];
+            tw.forEach(el => {
+                const nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                let n; while (n = w.nextNode()) if (n.nodeValue.trim()) nodes.push([n, n.nodeValue]);
+                el._tw = nodes; el.style.minHeight = el.offsetHeight + "px";
+                nodes.forEach(([n]) => n.nodeValue = "");
+            });
+            const run = el => {
+                const nodes = el._tw, total = nodes.reduce((a, [, s]) => a + s.length, 0), step = Math.max(9, Math.min(30, 1100 / total));
+                let ni = 0, k = 0; el.classList.add("typing");
+                (function tick() {
+                    if (ni >= nodes.length) { el.classList.remove("typing"); el.style.minHeight = ""; return }
+                    const [n, s] = nodes[ni]; n.nodeValue = s.slice(0, ++k);
+                    if (k >= s.length) { ni++; k = 0 }
+                    setTimeout(tick, step);
+                })();
+            };
+            const tio = new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { tio.unobserve(x.target); run(x.target) } }), { threshold: .4 });
+            tw.forEach(el => tio.observe(el));
+        }
+
+        /* 4. custom cursor + card spotlight */
+        document.addEventListener("pointermove", e => {
+            const k = e.target.closest(".hl");
+            if (k) { const r = k.getBoundingClientRect(); k.style.setProperty("--mx", e.clientX - r.left + "px"); k.style.setProperty("--my", e.clientY - r.top + "px"); k.style.setProperty("--x", e.clientX - r.left + "px"); k.style.setProperty("--y", e.clientY - r.top + "px") }
+        });
+        if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            const root = document.documentElement, cd = $("cd"), cr = $("cr"), lab = cr.firstElementChild;
+            let x = 0, y = 0, rx = 0, ry = 0;
+            root.classList.add("cc");
+            addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; cd.style.transform = `translate3d(${x}px,${y}px,0)`; root.classList.add("live") });
+            (function follow() { rx += (x - rx) * .17; ry += (y - ry) * .17; cr.style.transform = `translate3d(${rx}px,${ry}px,0)`; requestAnimationFrame(follow) })();
+            document.addEventListener("pointerover", e => {
+                const c = e.target.closest("[data-cur]");
+                cr.classList.toggle("card", !!c);
+                if (c) lab.textContent = c.dataset.cur;
+                cr.classList.toggle("link", !c && !!e.target.closest("a,button,input,textarea"));
+            });
+            addEventListener("pointerdown", () => cr.classList.add("down"));
+            addEventListener("pointerup", () => cr.classList.remove("down"));
+            document.documentElement.addEventListener("pointerleave", () => root.classList.remove("live"));
+        }
+    </script>
+</body>
+
+</html>
